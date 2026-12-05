@@ -1,0 +1,309 @@
+# TeamMatch
+### Don't Roll the Dice. Build the Team.
+
+**An Intelligent Student Team Formation & Optimization Platform**
+
+TeamMatch is a full-stack application designed to transform how student teams are formed for academic and software engineering projects.
+
+Instead of relying on random assignment or manual grouping, TeamMatch uses a multi-factor matching algorithm to create balanced teams based on students' skills, preferred roles, availability, interests, and experience.
+
+The platform gives instructors control over the entire team formation process, from reviewing recommendations to adjusting assignments and publishing final teams.
+
+---
+
+## ✨ Why TeamMatch?
+
+Forming a successful team is about more than distributing students equally. Teams need complementary skills, appropriate role coverage, compatible schedules, and balanced experience.
+
+TeamMatch addresses these challenges through an intelligent, transparent, and instructor-controlled team formation process.
+
+**Our goal:** Make team formation smarter, fairer, faster, and easier to explain.
+
+## 🚀 Key Features
+
+### 🧠 Intelligent Team Formation
+- Multi-factor matching based on student profiles.
+- Role-aware team assignment.
+- Skill coverage optimization.
+- Shared availability analysis.
+- Interest compatibility evaluation.
+- Experience balance consideration.
+- Team fitness scores with detailed breakdowns.
+- Explanations for individual student placements.
+- Reproducible results using configurable random seeds.
+
+### 👥 Role-Based Access Control
+Three user roles with different responsibilities:
+
+| Role | Capabilities |
+|---|---|
+| Admin | Administrative and course management operations |
+| Instructor | Manage courses, configure matching, review and adjust teams, publish results |
+| Student | Manage personal profile and view published team assignments |
+
+### 🎓 Instructor Dashboard
+- Manage courses and student rosters.
+- Import students using CSV files.
+- Configure required roles, skills, and matching weights.
+- Generate balanced teams.
+- Review team scores and matching explanations.
+- Swap students between teams.
+- Lock or unlock individual placements.
+- Publish or unpublish team assignments.
+- Export team results as CSV.
+- Access audit history.
+
+### 🧑‍🎓 Student Experience
+- View and update personal matching profiles.
+- Share skills, preferred roles, availability, interests, and experience.
+- Access published team assignments.
+- View team membership and relevant information.
+
+### 🌍 Bilingual Interface
+- English and Arabic language support.
+- Right-to-left (RTL) layout for Arabic.
+- Designed to support a bilingual academic environment.
+
+### 🔐 Security & Data Management
+- JWT-based authentication.
+- Password hashing.
+- Role-based authorization.
+- Course-level access controls.
+- Persistent database storage.
+- Audit logging for important administrative operations.
+
+### 📊 Data Import & Export
+- CSV student import.
+- CSV team export.
+- Structured API responses.
+- Transparent matching score breakdowns.
+
+---
+
+## ⚙️ How the Matching Algorithm Works
+
+TeamMatch evaluates team compatibility through five weighted dimensions.
+
+| Matching Dimension | Weight |
+|---|---:|
+| Role Coverage | 30% |
+| Skills Compatibility | 25% |
+| Shared Availability | 25% |
+| Interest Compatibility | 10% |
+| Experience Balance | 10% |
+| **Total** | **100%** |
+
+### Matching Workflow
+
+1. **Profile Collection:** Students provide their skills, preferred roles, availability, interests, and experience.
+2. **Configuration:** Instructors define required roles, skills, team size, and matching weights.
+3. **Initial Assignment:** A role-aware greedy strategy distributes students across teams.
+4. **Optimization:** Deterministic cross-team swap improvements attempt to increase combined team fitness.
+5. **Evaluation:** Each team receives a fitness score and a breakdown of its matching dimensions.
+6. **Instructor Review:** Instructors can review, swap, and lock placements.
+7. **Publication:** Finalized teams become accessible to students.
+
+### Reproducibility
+
+The matching engine supports a configurable random seed. Given the same input order, profiles, configuration, and seed, it produces reproducible assignments.
+
+*Note: TeamMatch uses a transparent heuristic optimization approach. Scores indicate compatibility according to the configured criteria, not a guarantee of globally optimal teams.*
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+- React 18
+- Vite
+- JavaScript
+- Lucide React
+- Custom CSS
+
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- JWT Authentication
+
+### Database
+- SQLite
+
+### Development & Deployment
+- Docker
+- Docker Compose
+- Nginx (frontend container)
+
+### API Documentation
+- OpenAPI
+- Swagger UI
+
+---
+
+## 🏗️ Project Structure
+
+```text
+team-match/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── matcher.py
+│   │   ├── models.py
+│   │   ├── schemas.py
+│   │   ├── database.py
+│   │   └── security.py
+│   ├── tests/
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── README.md
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api.js
+│   │   ├── main.jsx
+│   │   └── style.css
+│   ├── package.json
+│   └── Dockerfile
+│
+├── API_REFERENCE.md
+├── TeamMatch_Documentation_Pro.pdf
+├── TeamMatch_Use_Cases.pdf
+└── docker-compose.yml
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Docker Desktop
+- Docker Compose
+
+### Run with Docker
+
+Clone the repository:
+
+```bash
+git clone https://github.com/basmala-dot/team-match.git
+cd team-match
+```
+
+Set a secure JWT secret using an environment variable or a local `.env` file.
+
+Start the application:
+
+```bash
+docker compose up --build
+```
+
+### Access the Application
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:8000 |
+| Swagger Documentation | http://localhost:8000/docs |
+| API Health Check | http://localhost:8000/health |
+
+### Demo Accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@teammatch.demo | TeamMatch123! |
+| Instructor | instructor@teammatch.demo | TeamMatch123! |
+| Student | student@teammatch.demo | TeamMatch123! |
+
+*Demo credentials are intended for local evaluation only.*
+
+---
+
+## 🔌 API Overview
+
+TeamMatch provides a RESTful API for authentication, course management, student profiles, matching operations, and team administration.
+
+Main API operations include:
+
+- Authentication and user information.
+- Course creation and management.
+- Student roster management and CSV import.
+- Student profile updates.
+- Matching configuration.
+- Team generation and evaluation.
+- Team member swapping and placement locking.
+- Team publication.
+- Student team retrieval.
+- CSV export.
+- Audit log retrieval.
+
+For the complete endpoint list, see [API_REFERENCE.md](API_REFERENCE.md).
+
+Interactive API documentation is available through Swagger UI at `/docs`.
+
+---
+
+## 🧪 Testing
+
+The backend includes automated tests for important matching engine behavior, including:
+
+- Team fitness score boundaries.
+- Deterministic team generation.
+- Unique student placement.
+- Reproducibility with a fixed seed.
+
+Run backend tests:
+
+```bash
+cd backend
+pytest
+```
+
+---
+
+## 🔮 Future Improvements
+
+Potential directions for future development include:
+
+- PostgreSQL support and database migrations.
+- Redis-backed background matching jobs.
+- Advanced optimization algorithms and hard constraints.
+- Expanded automated API and end-to-end testing.
+- CI/CD automation.
+- Performance benchmarking with larger student populations.
+- Enhanced analytics and team comparison tools.
+- Production deployment and monitoring.
+
+---
+
+## 📚 Documentation
+
+Additional project documentation:
+
+- [API Reference](API_REFERENCE.md)
+- [Professional Project Documentation](TeamMatch_Documentation_Pro.pdf)
+- [Use Cases](TeamMatch_Use_Cases.pdf)
+
+---
+
+## 👩‍💻 Team
+
+Developed as a collaborative Software Engineering project.
+
+| Team Member | Responsibility |
+|---|---|
+| Basmala Ahmed Soliman | Matching Engine |
+| Gaser Naiem | Data Layer |
+| Abdulrahman Gomaa | Backend Development |
+| Aya Khairallah | Frontend Development |
+| Magdy Anwer | DevOps & CI/CD |
+| Rofida Ayman | QA & Testing |
+
+---
+
+## 💡 Project Philosophy
+
+**Better teams don't happen by chance. They happen by design.**
+
+TeamMatch brings intelligent matching, transparent decisions, and human oversight together to help students build stronger teams and create better project outcomes.
+
