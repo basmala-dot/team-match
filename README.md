@@ -1,8 +1,9 @@
-# data_layer
+# backend
 
-SQLAlchemy 2.0 access layer used by the backend.
+FastAPI service: auth (JWT + bcrypt), role checks (`allow(...)`), course/student/team endpoints, the matching algorithm (`app/matcher.py`) and CSV import/export.
 
-- `database.py`: `DATABASE_URL` (default `database/teammatch.db`), `engine`, `SessionLocal`, `Base`, `get_db()` (one session per request).
-- `models.py`: `User, Course, Enrollment, Profile, Team, TeamMember, AuditLog`.
-- Skills, availability, interests and weights are stored as JSON text columns.
-- No migrations tool yet: tables are created with `Base.metadata.create_all` on API startup. If you change a model, update `sql/schema.sql` and rebuild the DB.
+- `app/main.py` routes · `app/schemas.py` Pydantic models · `app/security.py` auth · `app/matcher.py` scoring + team generation
+- Depends on the sibling `data_layer/` package (`app/__init__.py` adds the repo root to `sys.path` locally; the Dockerfile copies it next to `app/`).
+- Run: `uvicorn app.main:app --reload --port 8000` · Tests: `pytest`
+- Docker: build from the **repo root** (`docker build -f backend/Dockerfile .`) so `data_layer/` is included.
+- Env vars: `JWT_SECRET`, `DATABASE_URL`, `ACCESS_TOKEN_MINUTES`, `CORS_ORIGINS`.
